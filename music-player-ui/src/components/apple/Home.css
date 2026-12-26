@@ -1,0 +1,400 @@
+.apple-browse-shell[data-home="true"][data-theme="light"] {
+  --apple-muted: #68656a;
+  --apple-ink: #231f21;
+  background: #fcfbf9;
+}
+
+[data-home="true"] .apple-browse-page {
+  container-type: inline-size;
+}
+
+[data-home="true"] + .app-stream-badge {
+  position: absolute;
+  top: 7px;
+  right: calc(20px + min(2.8vw, 42px));
+  flex-wrap: nowrap;
+  color: #68656a;
+}
+
+[data-home="true"][data-theme="dark"] + .app-stream-badge {
+  color: #bbc1d2;
+}
+
+[data-home="true"] .apple-header-tools,
+[data-home="true"] .apple-search-form {
+  min-width: 0;
+}
+
+[data-home="true"] .apple-search-submit {
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+[data-home="true"] .apple-page-header {
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+[data-home="true"] .apple-page-heading h1 {
+  margin: 0;
+  font-size: 38px;
+}
+
+[data-home="true"] .apple-page-heading p,
+[data-home="true"] .apple-page-heading .apple-overline,
+[data-home="true"] .apple-content-section .apple-overline,
+[data-home="true"] .apple-section-note {
+  display: none;
+}
+
+[data-home="true"] .apple-browse-main {
+  gap: 30px;
+}
+
+/* Match the three sleeves' color palettes, including when images are unavailable. */
+.home-spotlight {
+  --light: #ed6748;
+  --mid: #9f1d26;
+  --ink: #310e1b;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  gap: clamp(20px, 2.8cqw, 38px);
+  padding: clamp(26px, 4cqw, 58px) 5%;
+  min-height: clamp(252px, 28cqw, 386px);
+  color: white;
+  background:
+    radial-gradient(ellipse at 74% 28%, var(--light), transparent 57%),
+    linear-gradient(112deg, var(--ink) 3%, var(--mid) 69%, var(--ink));
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+.home-spotlight[data-record="1"] {
+  --light: #edcea1;
+  --mid: #945634;
+  --ink: #2f241d;
+}
+
+.home-spotlight[data-record="2"] {
+  --light: #84d1eb;
+  --mid: #326aa1;
+  --ink: #132039;
+}
+
+.home-feature-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.home-feature-copy h2 {
+  margin: 14px 0 10px;
+  font-size: clamp(34px, 5.6cqw, 84px);
+  line-height: 1;
+  font-weight: 750;
+  letter-spacing: -.06em;
+}
+
+.home-feature-copy p {
+  margin: 0;
+  font-size: clamp(15px, 1.65cqw, 22px);
+  font-weight: 500;
+}
+
+.home-feature-copy p span {
+  margin: 0 .2em;
+}
+
+.home-feature-actions,
+.home-pager,
+.home-spotlight button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-feature-actions {
+  justify-content: flex-start;
+  gap: 24px;
+}
+
+.home-spotlight button {
+  border: 1px solid #ffffff63;
+  background: #ffffff0d;
+  width: 38px;
+  height: 38px;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: background 160ms, transform 160ms;
+}
+
+.home-spotlight button:hover {
+  background: #ffffff38;
+  transform: translateY(-2px);
+}
+
+.home-spotlight button:focus-visible {
+  outline-color: white;
+}
+
+.home-spotlight .home-play {
+  gap: 9px;
+  color: #231f21;
+  background: white;
+  width: auto;
+  height: 44px;
+  padding: 0 22px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.home-spotlight .home-play:hover {
+  background: #fff0f1;
+}
+
+.home-pager {
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-pager button:first-child svg {
+  transform: rotate(180deg);
+}
+
+.home-print {
+  position: absolute;
+  z-index: -1;
+  width: min(23%, 320px);
+  right: 18%;
+  top: 50%;
+  transform: translateY(-50%);
+  animation: home-in 350ms ease-out;
+}
+
+@keyframes home-in {
+  from { opacity: .35; transform: translate(8%, -50%); }
+}
+
+.home-print .home-sleeve {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  box-shadow: 0 20px 30px -9px #1000088c, 4px 0 10px #0005;
+}
+
+.home-print .home-sleeve > span {
+  font-size: 5cqw;
+}
+
+.home-vinyl {
+  position: absolute;
+  width: 98%;
+  aspect-ratio: 1;
+  left: 54%;
+  top: 1%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #121115 1.5%, var(--mid) 1.8% 13%, var(--light) 13.3% 14%, var(--mid) 14.2% 21%, #151418 21.3% 24%, transparent 24.5%),
+    repeating-radial-gradient(circle, #0005 0 1px, transparent 1.25px 2.5px),
+    repeating-conic-gradient(from 18deg, #111 0deg, #535156 19deg, #18171a 44deg, #070709 88deg, #272629 138deg, #111 180deg);
+  box-shadow: inset 0 0 0 4px #141317, inset 0 0 0 5px #fff2, 3px 12px 20px #16091466;
+}
+
+[data-home="true"] .apple-section-heading {
+  margin-bottom: 14px;
+  align-items: center;
+}
+
+[data-home="true"] .apple-section-heading h2 {
+  margin: 0;
+  font-size: clamp(22px, 2.5cqw, 30px);
+  letter-spacing: -.045em;
+}
+
+[data-home="true"] .apple-see-all {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--apple-accent);
+}
+
+[data-home="true"][data-theme="light"] .apple-see-all {
+  color: #c32642;
+}
+
+[data-home="true"] .apple-see-all:hover {
+  text-decoration: underline;
+}
+
+[data-home="true"] .apple-viral-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 4%;
+}
+
+[data-home="true"] .apple-viral-row {
+  grid-template-columns: 20px 48px minmax(0, 1fr) auto 30px;
+  gap: 12px;
+  min-height: 69px;
+  padding: 8px 4px;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: inset 0 -1px var(--apple-line);
+}
+
+[data-home="true"] .apple-viral-row:hover {
+  background: #ee4e6010;
+}
+
+[data-home="true"] .apple-artwork--row {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+}
+
+[data-home="true"] .apple-track-copy strong,
+[data-home="true"] .apple-album-copy strong {
+  font-size: 15px;
+}
+
+[data-home="true"] .apple-track-copy small,
+[data-home="true"] .apple-album-copy small {
+  font-size: 13px;
+}
+
+.home-duration,
+[data-home="true"] .apple-track-number {
+  font-variant-numeric: tabular-nums;
+  color: var(--apple-muted);
+  font-size: 12px;
+}
+
+[data-home="true"] .apple-track-action {
+  color: var(--apple-ink);
+  background: transparent;
+}
+
+[data-home="true"] .apple-viral-row:hover .apple-track-action {
+  color: white;
+  background: #ce3048;
+}
+
+[data-home="true"] .apple-album-grid {
+  gap: 2cqw;
+}
+
+[data-home="true"] .apple-artwork--album {
+  border-radius: 12px;
+}
+
+@media (min-width: 821px) {
+  [data-home="true"] .apple-browse-page {
+    padding-top: 24px;
+  }
+}
+
+@media (max-width: 820px) {
+  [data-home="true"] + .app-stream-badge {
+    top: 98px;
+    right: 16px;
+    max-width: calc(100vw - 140px);
+  }
+
+  [data-home="true"] .apple-page-header {
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  [data-home="true"] .apple-page-heading h1 {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 520px) {
+  [data-home="true"] + .app-stream-badge {
+    top: 90px;
+  }
+
+  [data-home="true"] .apple-theme-toggle {
+    width: 46px;
+    padding: 0;
+  }
+
+  [data-home="true"] .apple-header-tools .apple-theme-toggle :is(.apple-theme-track, .apple-theme-thumb) {
+    display: grid;
+    position: static;
+    width: 100%;
+    height: 100%;
+    background: none;
+    box-shadow: none;
+    transform: none;
+  }
+
+  [data-home="true"] .apple-theme-thumb svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  [data-home="true"] .apple-search-submit::after {
+    content: none;
+  }
+}
+
+@container (max-width: 700px) {
+  [data-home="true"] .apple-viral-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-spotlight {
+    min-height: 0;
+    border-radius: 16px;
+    gap: 24px;
+  }
+
+  .home-feature-copy {
+    width: 56%;
+  }
+
+  .home-feature-copy h2 {
+    font-size: clamp(26px, 7.5cqw, 38px);
+  }
+
+  .home-feature-copy p {
+    font-size: 14px;
+  }
+
+  .home-feature-label {
+    font-size: 10px;
+    letter-spacing: .08em;
+  }
+
+  .home-print {
+    width: min(26%, 124px);
+    top: calc(50% - 32px);
+    right: 17%;
+  }
+
+  .home-feature-actions {
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .home-spotlight .home-play {
+    padding: 0 15px;
+  }
+
+  .home-pager {
+    gap: 8px;
+  }
+
+  [data-home="true"] .apple-viral-row {
+    gap: 8px;
+  }
+}

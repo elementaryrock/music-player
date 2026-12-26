@@ -157,7 +157,11 @@ test("the browse home ships curated pop recommendations and a persistent theme s
   assert.match(browseShell, /localStorage\.getItem\(THEME_STORAGE_KEY\)/);
   assert.match(browseShell, /localStorage\.setItem\(THEME_STORAGE_KEY, theme\)/);
   assert.match(browseShell, /apple-browse-shell--dark/);
-  assert.match(browseStyles, /\.apple-browse-shell--dark[\s\S]*#080c1b/);
+  assert.match(browseStyles, /\.apple-browse-shell--dark\s*\{[^}]*color-scheme:\s*dark;/);
+  assert.match(browseShell, /useState<BrowseSection>\("Home"\)/);
+  assert.match(browseShell, /<HomeSpotlight onPlay=\{selectMedia\}/);
+  assert.match(browseShell, /aria-label="Previous featured song"/);
+  assert.match(browseShell, /aria-label="Next featured song"/);
   assert.match(browseStyles, /\.apple-viral-row--recommendation/);
 });
 

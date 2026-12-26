@@ -19,6 +19,7 @@ import {
 } from "../../services/albumLookup";
 import "./BrowseShell.css";
 import "./sidebar-apple.css";
+import "./Home.css";
 
 export type BrowseSection = "Search" | "Home" | "New" | "Radio";
 
@@ -520,6 +521,43 @@ function BrowseNav({
   );
 }
 
+const featuredTracks = POPULAR_RECOMMENDATIONS.slice(0, 3);
+
+function HomeSpotlight({ onPlay }: { onPlay: (track: SearchResult) => void }) {
+  const [index, setIndex] = useState(0);
+  const track = featuredTracks[index];
+  const count = featuredTracks.length;
+  const step = (offset: number) => setIndex((current) => (current + offset + count) % count);
+
+  return (
+    <section className="home-spotlight" data-record={index} aria-label="Featured music" aria-roledescription="carousel">
+      <div className="home-print" key={track.id} aria-hidden="true">
+        <div className="home-vinyl" />
+        <Artwork src={getArtworkUrl(track)} title={track.title} tone="coral" className="home-sleeve" />
+      </div>
+      <div className="home-feature-copy" aria-live="polite" aria-atomic="true">
+        <span className="home-feature-label"><Icon name="music" size={16} /> In the spotlight</span>
+        <h2>{track.title}</h2>
+        <p>{track.artist} <span>·</span> {getAlbumLabel(track)}</p>
+      </div>
+      <div className="home-feature-actions">
+        <button type="button" className="home-play" aria-label={`Play ${track.title} by ${track.artist}`} onClick={() => onPlay(track)}>
+          <Icon name="play" size={16} /> Play now
+        </button>
+        <div className="home-pager">
+          <button type="button" aria-label="Previous featured song" onClick={() => step(-1)}>
+            <Icon name="chevron-right" size={18} />
+          </button>
+          <span>{index + 1} / {count}</span>
+          <button type="button" aria-label="Next featured song" onClick={() => step(1)}>
+            <Icon name="chevron-right" size={18} />
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function BrowseShell({
   currentTrack,
   playlist,
@@ -552,7 +590,7 @@ export function BrowseShell({
   onVolumeChange,
   volume,
 }: BrowseShellProps) {
-  const [activeSection, setActiveSection] = useState<BrowseSection>("New");
+  const [activeSection, setActiveSection] = useState<BrowseSection>("Home");
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [isCollectionExpanded, setIsCollectionExpanded] = useState(false);
   const [isDiscoveryVisible, setIsDiscoveryVisible] = useState(true);
@@ -825,7 +863,8 @@ export function BrowseShell({
     setImportError(null);
   };
 
-  const isCuratedSection = !searchQuery.trim() && (activeSection === "Home" || activeSection === "New");
+  const isHome = activeSection === "Home" && !selectedAlbum && !seeAll;
+  const isCuratedSection = activeSection === "Home" || (activeSection === "New" && !searchQuery.trim());
 
   const heroCards: HeroCardData[] = isCuratedSection
     ? POPULAR_RECOMMENDATIONS.slice(0, 3).map((recommendation, index) => ({
@@ -861,13 +900,17 @@ export function BrowseShell({
         }))
       : FALLBACK_HEROES;
 
-  const mediaItems: MediaItem[] = isCuratedSection
+  const mediaItems: MediaItem[] = isHome
+    ? POPULAR_RECOMMENDATIONS.slice(3, 9)
+    : isCuratedSection
     ? POPULAR_RECOMMENDATIONS
     : playlist.length
     ? playlist.slice(0, 6)
     : searchResults.slice(0, 6);
 
-  const albumItems: MediaItem[] = isCuratedSection
+  const albumItems: MediaItem[] = isHome
+    ? POPULAR_RECOMMENDATIONS.slice(9, 14)
+    : isCuratedSection
     ? POPULAR_RECOMMENDATIONS.slice(4, 9)
     : playlist.length
     ? playlist.slice(0, 5)
@@ -902,7 +945,7 @@ export function BrowseShell({
   const displayVolume = Math.min(Math.max(volume ?? localVolume, 0), 1);
 
   return (
-    <div className={`apple-browse-shell ${theme === "dark" ? "apple-browse-shell--dark" : ""}`} data-theme={theme}>
+    <div className={`apple-browse-shell ${theme === "dark" ? "apple-browse-shell--dark" : ""}`} data-theme={theme} data-home={isHome}>
       <div className={`apple-shell-layout ${isSidebarCollapsed ? "apple-shell-layout--collapsed" : ""}`.trim()}>
         <aside
           ref={sidebarRef}
@@ -992,7 +1035,7 @@ export function BrowseShell({
               </section>
             )}
 
-            {!isSidebarCollapsed && isDiscoveryVisible && (
+            {!isHome && !isSidebarCollapsed && isDiscoveryVisible && (
               <section className="apple-sidebar-discovery" aria-labelledby="apple-discovery-heading">
                 <button
                   type="button"
@@ -1155,30 +1198,31 @@ export function BrowseShell({
             </main>
           ) : (
           <main className="apple-browse-main">
-            <section className="apple-hero-grid" aria-label="Featured music">
-              {heroCards.map((hero, index) => (
-                <article key={hero.id} className={`apple-hero-card apple-hero-card--${hero.tone} ${index === 0 ? "apple-hero-card--feature" : ""}`}>
-                  <div className="apple-hero-orb" aria-hidden="true" />
-                  <Artwork src={hero.artworkUrl} title={hero.title} tone={hero.tone} className="apple-artwork--hero" />
-                  <div className="apple-hero-content">
-                    <span className="apple-overline">{hero.eyebrow}</span>
-                    <h2>{hero.title}</h2>
-                    <p>{hero.description}</p>
-                    <span className="apple-hero-artist">{hero.artist}</span>
-                  </div>
-                  <button
-                    type="button"
-                    className="apple-round-play"
-                    aria-label={hero.item ? `Play ${hero.title} by ${hero.artist}` : `${hero.title} preview`}
-                    onClick={() => hero.item && selectMedia(hero.item)}
-                    disabled={!hero.item}
-                  >
-                    <Icon name="play" size={17} />
-                  </button>
-                </article>
-              ))}
-            </section>
-
+            {isHome ? <HomeSpotlight onPlay={selectMedia} /> : (
+              <section className="apple-hero-grid" aria-label="Featured music">
+                {heroCards.map((hero, index) => (
+                  <article key={hero.id} className={`apple-hero-card apple-hero-card--${hero.tone} ${index === 0 ? "apple-hero-card--feature" : ""}`}>
+                    <div className="apple-hero-orb" aria-hidden="true" />
+                    <Artwork src={hero.artworkUrl} title={hero.title} tone={hero.tone} className="apple-artwork--hero" />
+                    <div className="apple-hero-content">
+                      <span className="apple-overline">{hero.eyebrow}</span>
+                      <h2>{hero.title}</h2>
+                      <p>{hero.description}</p>
+                      <span className="apple-hero-artist">{hero.artist}</span>
+                    </div>
+                    <button
+                      type="button"
+                      className="apple-round-play"
+                      aria-label={hero.item ? `Play ${hero.title} by ${hero.artist}` : `${hero.title} preview`}
+                      onClick={() => hero.item && selectMedia(hero.item)}
+                      disabled={!hero.item}
+                    >
+                      <Icon name="play" size={17} />
+                    </button>
+                  </article>
+                ))}
+              </section>
+            )}
             <section className="apple-content-section" aria-labelledby="viral-heading">
               <div className="apple-section-heading">
                 <div>
@@ -1203,7 +1247,9 @@ export function BrowseShell({
                     <span className="apple-track-number">{String(index + 1).padStart(2, "0")}</span>
                     <Artwork src={getArtworkUrl(item)} title={item.title} tone={(["coral", "blue", "mint", "lavender", "sunset", "peach"] as Tone[])[index % 6]} className="apple-artwork--row" />
                     <span className="apple-track-copy"><strong>{item.title}</strong><small>{item.artist}</small></span>
-                    <span className="apple-track-album">{getAlbumLabel(item)}</span>
+                    {isHome && isSearchResult(item) && item.duration ? (
+                      <span className="home-duration">{formatTime(item.duration)}</span>
+                    ) : <span className="apple-track-album">{getAlbumLabel(item)}</span>}
                     <span className="apple-track-action"><Icon name="play" size={14} /></span>
                   </button>
                 )) : FALLBACK_VIRAL.map((item, index) => (
